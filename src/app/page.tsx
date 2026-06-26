@@ -1,65 +1,138 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import AppLayout from "@/components/AppLayout";
+import Link from "next/link";
+import { Mic, PenTool, BarChart3, ArrowRight, Clock, Target, Sparkles } from "lucide-react";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <AppLayout>
+      <section className="bg-gradient-to-b from-blue-50 to-white py-16">
+        <div className="mx-auto max-w-5xl px-4 text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            用费曼学习法，高效备考雅思
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
+            专为在职成年人设计。每天 15 分钟，学 → 讲 → 发现卡壳 → 补强 → 再输出。
+            不堆砌题库，只帮你真正学会。
           </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Link
+              href="/speaking"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+            >
+              <Mic className="h-5 w-5" />
+              开始口语练习
+            </Link>
+            <Link
+              href="/writing"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-slate-700 hover:bg-slate-50"
+            >
+              <PenTool className="h-5 w-5" />
+              开始写作练习
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-5xl px-4">
+          <h2 className="text-center text-2xl font-bold text-slate-900">为什么适合在职成年人？</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            <FeatureCard
+              icon=<Clock className="h-6 w-6 text-blue-600" />
+              title="碎片时间也能练"
+              description="每个练习 10-15 分钟，通勤、午休、睡前都能完成一个完整闭环。"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <FeatureCard
+              icon=<Target className="h-6 w-6 text-blue-600" />
+              title="只练最弱的点"
+              description="AI 自动定位你的卡壳点，下次优先推送最需要补的内容。"
+            />
+            <FeatureCard
+              icon=<Sparkles className="h-6 w-6 text-blue-600" />
+              title="真正的费曼闭环"
+              description="不只是做题，而是逼你讲出来、写出来，再帮你改到更好。"
+            />
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-5xl px-4">
+          <h2 className="text-center text-2xl font-bold text-slate-900">今天可以练什么？</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <PracticeCard
+              href="/speaking"
+              icon=<Mic className="h-8 w-8 text-blue-600" />
+              title="口语 PART 2 串题"
+              description="用一个真实故事，串起多个话题。AI 帮你改写成高分版本并点评发音与表达。"
+            />
+            <PracticeCard
+              href="/writing"
+              icon=<PenTool className="h-8 w-8 text-blue-600" />
+              title="写作 Task 2 费曼闭环"
+              description="先口述思路，AI 追问漏洞，再写全文，获得四项评分与改写版本。"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-5xl px-4 text-center">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-slate-700 hover:bg-slate-50"
+          >
+            <BarChart3 className="h-5 w-5" />
+            查看学习进度
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </AppLayout>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-xl border bg-white p-6 shadow-sm">
+      <div className="mb-4">{icon}</div>
+      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+      <p className="mt-2 text-slate-600">{description}</p>
     </div>
+  );
+}
+
+function PracticeCard({
+  href,
+  icon,
+  title,
+  description,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-start gap-4 rounded-xl border bg-white p-6 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+    >
+      <div className="shrink-0 rounded-lg bg-blue-50 p-3">{icon}</div>
+      <div>
+        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600">{title}</h3>
+        <p className="mt-2 text-slate-600">{description}</p>
+      </div>
+    </Link>
   );
 }

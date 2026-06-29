@@ -1,0 +1,74 @@
+{
+  "permissions": {
+    "allow": [
+      {
+        "tool": "Bash",
+        "command": "npm install*"
+      },
+      {
+        "tool": "Bash",
+        "command": "npm run*"
+      },
+      {
+        "tool": "Bash",
+        "command": "npx*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git status*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git diff*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git log*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git add*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git commit*"
+      },
+      {
+        "tool": "Bash",
+        "command": "git push*"
+      },
+      {
+        "tool": "Bash",
+        "command": "curl*"
+      },
+      {
+        "tool": "Bash",
+        "command": "cd*"
+      },
+      {
+        "tool": "Bash",
+        "command": "ls*"
+      },
+      {
+        "tool": "Bash",
+        "command": "attrib*"
+      },
+      {
+        "tool": "Bash",
+        "command": "rm -f*"
+      },
+      {
+        "tool": "Bash",
+        "command": "rm -rf .next*"
+      },
+      {
+        "tool": "Bash",
+        "command": "rm -rf node_modules*"
+      },
+      {
+        "tool": "Bash",
+        "command": "rm -rf dist*"
+      }
+    ]
+  }
+}
